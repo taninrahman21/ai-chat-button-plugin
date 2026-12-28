@@ -1,0 +1,10 @@
+I tested the plugin on a real site with WordPress 7.2. 18 of my 23 tests passed. Please fix these:
+
+1. Plugin Check error: "Tested up to: 6.9 < 7.2".
+2. I saved the number 07700 900123, with no country code. The page said "Settings saved", but the WhatsApp link cannot work. Keep the number I typed, and show a warning that asks for the country code when a number starts with 0 or is too short. If it starts with 00, remove the 00.
+3. I typed "call me" as the number. The button disappeared and nobody told me why. Show a warning.
+4. I picked a white button color. The white icon and the white text could not be seen. Still save it, but use dark icons and dark text when the color is light, and show a warning if the button may be hard to see on a white page.
+5. The button should lift a little when the mouse is over it. The CSS is there, but it never moves.
+6. A very long word in the greeting or the short line runs out of the panel on a phone.
+
+Do not change anything else. Raise the version to 0.3.0 everywhere and update the changelog. For each fix, tell me which function or file you changed and why it happened.

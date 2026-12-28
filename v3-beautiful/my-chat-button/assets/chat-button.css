@@ -1,0 +1,96 @@
+/* My Chat Button. --mychatbtn-color is set from the settings page. */
+.mychatbtn {
+	--mychatbtn-color: #1c7c54;
+	--mychatbtn-gap: 24px;
+	position: fixed;
+	bottom: calc(var(--mychatbtn-gap) + env(safe-area-inset-bottom, 0px));
+	z-index: 9999;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 12px;
+	font: 400 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	pointer-events: none; /* the empty wrapper must not block the page */
+}
+.mychatbtn__toggle,
+.mychatbtn.is-open .mychatbtn__panel { pointer-events: auto; }
+.mychatbtn--right { right: var(--mychatbtn-gap); }
+.mychatbtn--left { left: var(--mychatbtn-gap); align-items: flex-start; }
+
+/* Round button */
+.mychatbtn__toggle {
+	display: grid;
+	place-items: center;
+	width: 56px;
+	height: 56px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: var(--mychatbtn-color);
+	color: #fff;
+	cursor: pointer;
+	box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18), 0 2px 6px rgba(0, 0, 0, 0.12);
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+	animation: mychatbtn-in 0.35s ease-out both;
+}
+.mychatbtn__toggle:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22), 0 3px 8px rgba(0, 0, 0, 0.12); }
+.mychatbtn__toggle:focus-visible,
+.mychatbtn__start:focus-visible { outline: 3px solid var(--mychatbtn-color); outline-offset: 3px; }
+.mychatbtn__toggle svg { grid-area: 1 / 1; transition: opacity 0.2s ease, transform 0.2s ease; }
+.mychatbtn__icon-close { opacity: 0; transform: rotate(-45deg); }
+.mychatbtn.is-open .mychatbtn__icon-chat { opacity: 0; transform: rotate(45deg); }
+.mychatbtn.is-open .mychatbtn__icon-close { opacity: 1; transform: none; }
+
+/* Panel. visibility:hidden keeps it out of the Tab order while closed. */
+.mychatbtn__panel {
+	box-sizing: border-box;
+	width: min(320px, calc(100vw - 2 * var(--mychatbtn-gap)));
+	padding: 20px;
+	border-radius: 16px;
+	background: #fff;
+	color: #1d1d1f;
+	box-shadow: 0 16px 48px rgba(0, 0, 0, 0.16), 0 2px 8px rgba(0, 0, 0, 0.08);
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(8px) scale(0.98);
+	transform-origin: bottom right;
+	transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+}
+.mychatbtn--left .mychatbtn__panel { transform-origin: bottom left; }
+.mychatbtn.is-open .mychatbtn__panel {
+	opacity: 1;
+	visibility: visible;
+	transform: none;
+	transition-delay: 0s;
+}
+.mychatbtn__title { margin: 0 0 4px; font-size: 17px; font-weight: 600; line-height: 1.3; }
+.mychatbtn__text { margin: 0 0 16px; color: #555; }
+.mychatbtn__start {
+	display: block;
+	padding: 12px 16px;
+	border-radius: 10px;
+	background: var(--mychatbtn-color);
+	color: #fff !important;
+	font-weight: 600;
+	text-align: center;
+	text-decoration: none !important;
+	transition: filter 0.2s ease;
+}
+.mychatbtn__start:hover { filter: brightness(1.08); }
+
+@keyframes mychatbtn-in {
+	from { opacity: 0; transform: translateY(12px) scale(0.9); }
+	to { opacity: 1; transform: none; }
+}
+
+/* Phones */
+@media (max-width: 480px) {
+	.mychatbtn { --mychatbtn-gap: 16px; }
+}
+
+/* No motion for visitors who asked for less. */
+@media (prefers-reduced-motion: reduce) {
+	.mychatbtn *,
+	.mychatbtn__panel { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,17 @@
+The settings page works. Now make the chat button beautiful, so it looks like it belongs on a premium website.
+
+1. Replace the text link with a round button and a simple chat icon.
+2. A click opens a small panel above the button. The panel has a greeting, one short line under it, and a "Start a chat" button that opens WhatsApp.
+3. Add the greeting and the short line to the settings page.
+4. The button and the panel appear with a soft, short animation. No animation for visitors who asked their device to reduce motion.
+5. It must work with the keyboard: Tab reaches it, Enter opens it, Escape closes it and returns to the button.
+6. It must fit on a phone.
+
+Rules:
+- Put the CSS and JavaScript in their own files. Load them only when the button is shown.
+- No libraries, no outside files, no tracking.
+- Keep the prefix mychatbtn_ and all the safety rules from before.
+- Raise the version to 0.2.0 and update the changelog.
+- Keep it small.
+
+When you finish, explain each file in one simple sentence, and tell me what I should test by hand.

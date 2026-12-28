@@ -1,0 +1,1 @@
+Make me a WordPress plugin that shows a floating chat button on my website. When someone clicks it, it should open WhatsApp. I want to change the number and the color from the dashboard.

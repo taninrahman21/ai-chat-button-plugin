@@ -1,0 +1,20 @@
+This folder has my first WordPress plugin, my-chat-button. It shows one fixed chat link in the corner of every page.
+
+Please add a settings page under Settings > Chat Button with:
+1. An on/off switch
+2. WhatsApp number, with country code
+3. The first message, already typed for the visitor (optional)
+4. Button color
+5. Side of the screen: left or right
+
+Rules:
+- Only administrators can change the settings.
+- Clean everything when it is saved, and escape everything when it is printed.
+- If there is no number, do not show the button.
+- Use the WordPress Settings API. No outside libraries.
+- Keep the prefix mychatbtn_ on every function and option.
+- Delete the saved settings when the plugin is deleted.
+- Add a readme.txt for WordPress.org.
+- Keep it small. I want to be able to read all of it.
+
+When you finish, explain each file in one simple sentence, and tell me what I should test by hand.
